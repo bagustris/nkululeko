@@ -78,7 +78,8 @@ class Featureset(ContextAware):
         DataFrame in ``self.df``. For vector-level extraction this is
         typically one row per sample, while frame-level extraction stores
         one row per frame (for feature sets that support frames). Callers
-        read the result from ``self.df``; the method itself returns nothing.
+        should read ``self.df``: the base returns None, some overrides also
+        return the DataFrame.
         """
         pass
 
