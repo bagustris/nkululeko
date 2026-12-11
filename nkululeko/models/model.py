@@ -665,8 +665,8 @@ class Model(ContextAware):
         """Return the model's type name.
 
         Returns:
-            str: ``"generic"`` for the base class; subclasses override this
-            with their own identifier.
+            str: ``"generic"``. Most model classes inherit this unchanged;
+            only a few (e.g. the SVM and XGB models) override it.
         """
         return "generic"
 
