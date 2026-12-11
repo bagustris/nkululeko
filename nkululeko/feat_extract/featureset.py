@@ -71,6 +71,13 @@ class Featureset(ContextAware):
         )
 
     def extract(self):
+        """Extract features for all samples in ``self.data_df``.
+
+        The base implementation does nothing; every feature set subclass
+        overrides it and is expected to store the resulting feature
+        DataFrame (one row per sample) in ``self.df``. Callers read the
+        result from ``self.df``; the method itself returns nothing.
+        """
         pass
 
     def _get_fail_threshold(self, default=0.5):
@@ -229,6 +236,14 @@ class Featureset(ContextAware):
         return df_part
 
     def filter(self):
+        """Restrict ``self.df`` to the relevant samples and chosen features.
+
+        Keeps only the rows that are present in ``self.data_df`` and, if
+        ``[FEATS] features`` lists feature names, only those columns (names
+        that do not exist are skipped with a warning). If the option is not
+        set, or none of the listed features exist, all columns are kept.
+        Modifies ``self.df`` in place; returns nothing.
+        """
         # use only the features that are indexed in the target dataframes
         self.df = self.util.filter_filepath(self.data_df, self.df)
         try:
