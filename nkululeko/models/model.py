@@ -326,9 +326,12 @@ class Model(ContextAware):
         """Set the evaluation data used by ``predict()``.
 
         Args:
-            data_df (pandas.DataFrame): Test/dev labels, indexed like
-                ``feats_df`` and containing the target column.
-            feats_df (pandas.DataFrame): Features for the same samples.
+            data_df (pandas.DataFrame): Test/dev labels, containing the
+                target column and indexed by sample (file, start, end).
+            feats_df (pandas.DataFrame): Features for the same samples. For
+                sequence models these are frame sequences, i.e. their index
+                has an extra ``frame`` level and there is one row per frame
+                rather than one per sample.
         """
         self.df_test, self.feats_test = data_df, feats_df
 
@@ -336,9 +339,12 @@ class Model(ContextAware):
         """Replace the evaluation data, e.g. to score another split.
 
         Args:
-            df_test (pandas.DataFrame): Labels of the new evaluation split.
+            df_test (pandas.DataFrame): Labels of the new evaluation split,
+                indexed by sample (file, start, end).
             feats_test (pandas.DataFrame): Features of the new evaluation
-                split, aligned with ``df_test``.
+                split for the same samples. Frame sequences (sequence
+                models) carry an extra ``frame`` index level, with one row
+                per frame.
         """
         self.df_test, self.feats_test = df_test, feats_test
 
@@ -614,11 +620,14 @@ class Model(ContextAware):
         """Predict the whole evaluation feature set and report the result.
 
         In leave-one-group-out / x-fold mode the predictions collected during
-        training (``self.truths``, ``self.preds``) are reported instead.
+        training (``self.truths``, ``self.preds``) are reported instead;
+        in that case no class probabilities are available.
 
         Returns:
-            Reporter: Report holding truths, predictions and, for
-            classification, class probabilities for the current run/epoch.
+            Reporter: Report holding truths and predictions for the current
+            run/epoch. For classification outside leave-one-group-out /
+            x-fold mode it also holds the class probabilities; otherwise
+            ``probas`` is None.
         """
         self.feats_test = self._handle_model_nan(self.feats_test, "Model, test")
         if self.logo or self.xfoldx:
