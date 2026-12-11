@@ -132,7 +132,7 @@ This is a contributor-facing cross-check, not user documentation - see [ini_file
 | 'FEATS' | 'cqcc.n_cqt_bins' | `N_CQT_BINS` | nkululeko/feat_extract/feats_cqcc.py:97 |
 | 'FEATS' | 'cqcc.sample_rate' | `SAMPLING_RATE` | nkululeko/feat_extract/feats_cqcc.py:93 |
 | 'FEATS' | 'emotion2vec.model' | `_MODEL_MAPPING.get(self.feats_type, 'emotion2vec/emotion2vec_plus_large')` / `model_mapping.get(self.feat_type, 'emotion2vec/emotion2vec_base')` | nkululeko/feat_extract/feats_emotion2vec.py:57, nkululeko/feat_extract/feats_emotion2vec_emotion.py:77 |
-| 'FEATS' | 'fail_threshold' | `str(default)` | nkululeko/feat_extract/featureset.py:92 |
+| 'FEATS' | 'fail_threshold' | `str(default)` | nkululeko/feat_extract/featureset.py:93 |
 | 'FEATS' | 'fft_hop_dur' | `'10'` | nkululeko/feat_extract/feats_spectra.py:31 |
 | 'FEATS' | 'fft_nbands' | `'64'` | nkululeko/feat_extract/feats_spectra.py:29 |
 | 'FEATS' | 'fft_win_dur' | `'25'` | nkululeko/feat_extract/feats_spectra.py:30 |
