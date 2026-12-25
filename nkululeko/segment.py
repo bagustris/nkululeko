@@ -180,7 +180,7 @@ def main():
         type=float,
         default=None,
         metavar="SECS",
-        help="Minimum segment length in seconds (overrides [SEGMENT] min_length in INI)",
+        help="Minimum length in seconds of the rest after cutting a segment at max_length, shorter rests are added to the part before (overrides [SEGMENT] min_length in INI)",
     )
     parser.add_argument(
         "--output_audio",

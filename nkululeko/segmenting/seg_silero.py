@@ -13,6 +13,7 @@ import torch
 from audformat import segmented_index
 from tqdm import tqdm
 
+from nkululeko.segmenting.split import split_segment
 from nkululeko.utils.util import Util
 
 # from nkululeko.constants import SAMPLING_RATE
@@ -74,21 +75,10 @@ class Silero_segmenter:
         for entry in speech_timestamps:
             start = float(entry["start"] / SAMPLING_RATE)
             end = float(entry["end"] / SAMPLING_RATE)
-            new_end = end
-            handled = False
-            while end - start > max_length:
-                new_end = start + max_length
-                if end - new_end < min_length:
-                    new_end = end
+            for part in split_segment(start, end, min_length, max_length):
                 files.append(file[0])
-                starts.append(start)
-                ends.append(new_end)
-                start += max_length
-                handled = True
-            if not handled and end - start > min_length:
-                files.append(file[0])
-                starts.append(start)
-                ends.append(end)
+                starts.append(part[0])
+                ends.append(part[1])
         seg_index = segmented_index(files, starts, ends)
         return seg_index
 

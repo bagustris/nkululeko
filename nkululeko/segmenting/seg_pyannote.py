@@ -15,6 +15,7 @@ import audeer
 import audformat
 from audformat import segmented_index
 
+from nkululeko.segmenting.split import split_segment
 from nkululeko.utils.util import Util
 
 
@@ -62,24 +63,10 @@ class Pyannote_segmenter:
         annotation = self.pipeline(file[0])
         files, starts, ends, speakers = [], [], [], []
         for turn, speaker in annotation.speaker_diarization:
-            start = turn.start
-            end = turn.end
-            new_end = end
-            handled = False
-            while end - start > max_length:
-                new_end = start + max_length
-                if end - new_end < min_length:
-                    new_end = end
+            for part in split_segment(turn.start, turn.end, min_length, max_length):
                 files.append(file[0])
-                starts.append(start)
-                ends.append(new_end)
-                speakers.append(speaker)
-                start += max_length
-                handled = True
-            if not handled and end - start > min_length:
-                files.append(file[0])
-                starts.append(start)
-                ends.append(end)
+                starts.append(part[0])
+                ends.append(part[1])
                 speakers.append(speaker)
         seg_index = segmented_index(files, starts, ends)
         return seg_index, speakers
@@ -95,10 +82,13 @@ class Pyannote_segmenter:
             if self.no_testing:
                 min_length = float(self.util.config_val("SEGMENT", "min_length", 2))
             else:
-                min_length = 2
+                min_length = 2.0
             self.util.debug(f"segmenting with max length: {max_length + min_length}")
         for file, values in tqdm(df.iterrows()):
             cache_name = audeer.basename_wo_ext(file[0])
+            if max_length:
+                # the result depends on the lengths
+                cache_name += f"_max{float(max_length)}_min{min_length}"
             cache_path = audeer.path(segment_cache, cache_name + ".csv")
             if os.path.isfile(cache_path):
                 df = audformat.utils.read_csv(cache_path)

@@ -281,7 +281,7 @@ Audio segmentation settings for splitting recordings into smaller chunks (e.g., 
   * result = segmented.csv
 * **method**: select the model
   * method = [silero](https://github.com/snakers4/silero-vad)
-* **min_length**: the minimum length of rest samples (in seconds)
+* **min_length**: the minimum length of the rest after a segment was cut at *max_length* (in seconds). A shorter rest is added to the part before, which can then be longer than *max_length*. Short segments that were not cut are kept.
   * min_length = 2
 * **max_length**: the maximum length of segments; longer ones are cut here.  (in seconds)
   * max_length = 10 # if not set, original segmentation is used
