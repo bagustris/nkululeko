@@ -832,6 +832,7 @@ class TestFillTestsSourceDb:
         exp.context.config = {"DATA": {"tests": "['dbx']"}}
         exp.util = MagicMock()
         exp.util.config_val.return_value = "False"
+        exp.util.config_val_bool.return_value = False
         exp.util.get_path.return_value = str(tmp_path) + "/"
         exp.util.config_val_data.return_value = "audformat"
         exp.util.make_segmented_index.side_effect = lambda df: df
@@ -925,6 +926,7 @@ class TestFillTestsSourceDb:
         exp.context.config = {"DATA": {"tests": "['aug_traditional']"}}
         exp.util = MagicMock()
         exp.util.config_val.return_value = "False"
+        exp.util.config_val_bool.return_value = False
         exp.util.get_path.return_value = str(tmp_path) + "/"
 
         def config_val_data(name, key, default):

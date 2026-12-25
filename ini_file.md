@@ -247,6 +247,7 @@ Data augmentation options to artificially expand the training set.
   * result = augmented.csv
 * **augmentations**: select the augmentation methods for the audiomentation module. Default provided.
   * augmentations = Compose([AddGaussianNoise(min_amplitude=0.001, max_amplitude=0.05),Shift(p=0.5),BandPassFilter(min_center_freq=100.0, max_center_freq=6000),])
+  * only [audiomentations](https://github.com/iver56/audiomentations) transforms with plain values as arguments are allowed, no other Python code
 * **transformations**: select the augmentation methods for the auglib package. Defaults to ["room", "music", "noise", "babble", "crop", "cough"]. Each transform's external assets (a room-impulse-response set, music/speech clips, cough samples) are only downloaded the first time that specific transform is selected -- e.g. `transformations = ['noise', 'babble', 'room']` never touches the music assets.
   * transformations = ['music', 'room', 'cough']
   * possible values:
@@ -416,6 +417,10 @@ Feature extraction settings. Multiple feature types can be combined by listing t
   * each feature gets one column per statistic, named `<feature>_<statistic>`; the statistics go into the automatic run name
 * **no_reuse**: don't re-use any feature files, but start fresh
   * no_reuse = False
+* **nan_strategy**: how to replace missing feature values; there is always a warning that tells how many values are replaced
+  * nan_strategy = zero
+  * possible values: zero, mean, median, drop (removes the samples)
+  * default: zero; the feature types `sptk`, `lfcc` and `cqcc` use mean
 * **fail_threshold**: abort feature extraction if the failure rate exceeds this ratio (0.0–1.0)
   * fail_threshold = 0.5
 * **features**: disregard all other features and only use these the ones stated here.
@@ -717,6 +722,7 @@ Feature exploration and visualisation options, used by the `explore` module.
 
 * **feature_distributions**: plot distributions for features and analyze importance
   * feature_distributions = False
+  * possible values: True, False; `all` and `top` mean the same as True
   * when speaker ids are available, a speaker-level distribution plot (feature averaged by mean) is also produced alongside the sample-level one, mirroring `value_counts`' existing speaker-level plot -- avoids significance tests being dominated by segment count rather than real effect size. One row per `(speaker, label)` for a classification target (a speaker with samples of more than one class contributes once per class); one row per speaker for a regression target (label and feature both averaged, since a continuous label varies per sample even within one speaker)
 * **ignore_gender**: ignore gender when plotting feature distribution
   * ignore_gender = False

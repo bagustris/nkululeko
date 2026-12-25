@@ -149,14 +149,14 @@ def main():
             )
 
         # Check exploration settings regardless of whether experiment was loaded or not
-        plot_feats = eval(util.config_val("EXPL", "feature_distributions", "False"))
-        tsne_plot = eval(util.config_val("EXPL", "tsne", "False"))
-        umap_plot = eval(util.config_val("EXPL", "umap", "False"))
-        pca_plot = eval(util.config_val("EXPL", "pca", "False"))
-        scatter = eval(util.config_val("EXPL", "scatter", "False"))
-        shap = eval(util.config_val("EXPL", "shap", "False"))
+        plot_feats = util.wants_feature_distributions()
+        tsne_plot = util.config_val_bool("EXPL", "tsne", False)
+        umap_plot = util.config_val_bool("EXPL", "umap", False)
+        pca_plot = util.config_val_bool("EXPL", "pca", False)
+        scatter = ast.literal_eval(util.config_val("EXPL", "scatter", "False"))
+        shap = util.config_val_bool("EXPL", "shap", False)
         model_type = util.config_val("EXPL", "model", False)
-        plot_tree = eval(util.config_val("EXPL", "plot_tree", "False"))
+        plot_tree = util.config_val_bool("EXPL", "plot_tree", False)
 
         if (
             plot_feats

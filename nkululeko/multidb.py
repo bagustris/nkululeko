@@ -27,6 +27,7 @@ import seaborn as sn
 from nkululeko.aug_train import doit as aug_train
 from nkululeko.nkululeko import doit as nkulu
 from nkululeko.utils.errors import NkululukoError
+from nkululeko.utils.util import parse_bool
 
 
 def _truthy(value):
@@ -165,10 +166,7 @@ def main():
         config.read(config_file)
         datasets = config["EXP"]["databases"]
         datasets = ast.literal_eval(datasets)
-        try:
-            use_splits = eval(config["EXP"]["use_splits"])
-        except KeyError:
-            use_splits = False
+        use_splits = parse_bool(config.get("EXP", "use_splits", fallback="False"))
         dim = len(datasets)
         results = np.zeros(dim * dim).reshape([dim, dim])
         last_epochs = np.zeros(dim * dim).reshape([dim, dim])

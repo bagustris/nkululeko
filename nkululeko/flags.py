@@ -294,7 +294,7 @@ def _run_single_flags_experiment(base_experiment, combo, config, module="nkulule
         from nkululeko.utils.util import Util
 
         util = Util("flags")
-        shap = eval(util.config_val("EXPL", "shap", "False"))
+        shap = util.config_val_bool("EXPL", "shap", False)
         if shap:
             experiment.init_runmanager()
             experiment.runmgr.do_runs()

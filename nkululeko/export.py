@@ -97,7 +97,7 @@ def main():
         target_root = util.config_val("EXPORT", "root", "./exported_data/")
         orig_root = util.config_val("EXPORT", "orig_root", None)
         data_name = util.config_val("EXPORT", "data_name", "export")
-        segments_as_files = eval(util.config_val("EXPORT", "segments_as_files", "False"))
+        segments_as_files = util.config_val_bool("EXPORT", "segments_as_files", False)
         audeer.mkdir(target_root)
         splits = {"train": df_train, "test": df_test}
         df_all = pd.DataFrame()

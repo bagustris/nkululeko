@@ -15,6 +15,7 @@ from nkululeko.experiment_context import ContextAware
 from nkululeko.plots import Plots
 from nkululeko.reporting.defines import Header
 from nkululeko.reporting.report_item import ReportItem
+from nkululeko.utils.pickle_integrity import save_checksum, verify_checksum
 from nkululeko.utils.stats import normalize
 from nkululeko.utils.util import Util
 
@@ -58,9 +59,15 @@ class FeatureAnalyser(ContextAware):
         os.makedirs(cache_dir, exist_ok=True)
         cache_path = os.path.join(cache_dir, f"importance_{model_name}{perm_suffix}.pkl")
         n_feats = len(self.features.columns)
+        cached = None
         if os.path.isfile(cache_path):
-            with open(cache_path, "rb") as f:
-                cached = pickle.load(f)
+            try:
+                verify_checksum(cache_path)
+                with open(cache_path, "rb") as f:
+                    cached = pickle.load(f)
+            except ValueError as e:
+                self.util.warn(f"ignoring cached importance for {model_name}: {e}")
+        if cached is not None:
             if len(cached) == n_feats:
                 self.util.debug(f"loading cached importance for {model_name}{perm_suffix}")
                 return cached
@@ -89,6 +96,7 @@ class FeatureAnalyser(ContextAware):
             )
         with open(cache_path, "wb") as f:
             pickle.dump(importance, f)
+        save_checksum(cache_path)
         return importance
 
     def _maybe_plot_tree(self, model):

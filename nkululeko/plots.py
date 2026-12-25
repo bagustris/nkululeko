@@ -29,10 +29,10 @@ class Plots(ContextAware):
         self.context = self.util.context
         self.format = self.util.config_val("PLOT", "format", "png")
         self.target = self.util.config_val("DATA", "target", "emotion")
-        self.with_ccc = eval(self.util.config_val("PLOT", "ccc", "False"))
+        self.with_ccc = self.util.config_val_bool("PLOT", "ccc", False)
         self.type_s = "samples"
-        self.titles = eval(self.util.config_val("PLOT", "titles", "True"))
-        self.print_stats = eval(self.util.config_val("EXPL", "print_stats", "False"))
+        self.titles = self.util.config_val_bool("PLOT", "titles", True)
+        self.print_stats = self.util.config_val_bool("EXPL", "print_stats", False)
 
     def _dedupe_speakers_for_distribution(self, df, df_speakers):
         """One row per speaker, except where the target varies within the
@@ -415,7 +415,7 @@ class Plots(ContextAware):
         Returns:
             Tuple of (possibly updated column name, possibly updated DataFrame).
         """
-        bin_reals_att = eval(self.util.config_val("EXPL", f"{att}.bin_reals", "False"))
+        bin_reals_att = self.util.config_val_bool("EXPL", f"{att}.bin_reals", False)
         if bin_reals_att:
             self.util.debug(f"binning continuous variable {att} to categories")
             att_new = f"{att}_binned"
@@ -519,7 +519,7 @@ class Plots(ContextAware):
             plot_df = plot_df.rename(columns={cont_col: self.target})
             cont_col = self.target
         dist_type = self.util.config_val("EXPL", "dist_type", "kde")
-        fill_areas = eval(self.util.config_val("PLOT", "fill_areas", "False"))
+        fill_areas = self.util.config_val_bool("PLOT", "fill_areas", False)
         max_cat, cat_str, effect_results = su.get_effect_size(
             plot_df, cat_col, cont_col
         )
@@ -895,7 +895,7 @@ class Plots(ContextAware):
             res_dir, f"feat_dist_{title}_{feature_name}.txt"
         )
  
-        ignore_gender = eval(self.util.config_val("EXPL", "ignore_gender", "False"))
+        ignore_gender = self.util.config_val_bool("EXPL", "ignore_gender", False)
         sample_num = df_labels.shape[0]
         if self.util.is_categorical(df_labels[label]):
             cat_num = df_labels[label].nunique()

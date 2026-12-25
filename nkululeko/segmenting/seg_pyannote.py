@@ -5,6 +5,7 @@ Also adds speaker ids to the segments.
 
 """
 
+import ast
 import os
 import pandas as pd
 from pyannote.audio import Pipeline
@@ -89,7 +90,7 @@ class Pyannote_segmenter:
         )
 
         dfs = []
-        max_length = eval(self.util.config_val("SEGMENT", "max_length", "False"))
+        max_length = ast.literal_eval(self.util.config_val("SEGMENT", "max_length", "False"))
         if max_length:
             if self.no_testing:
                 min_length = float(self.util.config_val("SEGMENT", "min_length", 2))

@@ -550,8 +550,8 @@ class Model(ContextAware):
                     self.clf, tuned_params, refit=True, verbose=3, scoring=scoring
                 )
                 try:
-                    class_weight = eval(
-                        self.util.config_val("MODEL", "class_weight", "False")
+                    class_weight = self.util.config_val_bool(
+                        "MODEL", "class_weight", False
                     )
                     if class_weight:
                         self.util.debug("using class weight")

@@ -5,6 +5,8 @@ segment a dataset with the Silero segmenter
 
 """
 
+import ast
+
 import audformat
 import pandas as pd
 import torch
@@ -92,7 +94,9 @@ class Silero_segmenter:
 
     def segment_dataframe(self, df):
         dfs = []
-        max_length = eval(self.util.config_val("SEGMENT", "max_length", "False"))
+        max_length = ast.literal_eval(
+            self.util.config_val("SEGMENT", "max_length", "False")
+        )
         if max_length:
             if self.no_testing:
                 min_length = float(self.util.config_val("SEGMENT", "min_length", 2))
