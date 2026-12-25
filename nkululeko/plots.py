@@ -163,34 +163,22 @@ class Plots(ContextAware):
 
         self.plot_distributions(df_speakers_for_dist, type_s="speakers")
 
-    def plot_distributions(self, df: pd.DataFrame, type_s: str = "samples"):
-        """Plot distributions of attributes against the target variable.
-
-        For each attribute in EXPL.value_counts, produces a correlation plot and,
-        when one column is categorical and the other is continuous, also runs
-        Kruskal-Wallis + pairwise t-tests and saves results to the res folder.
+    def _plot_distribution_of(self, df, column, type_s):
+        """Plot the value counts of a single column.
 
         Args:
-            df: DataFrame with class_label and attribute columns.
+            df: DataFrame containing the column.
+            column: name of the column.
             type_s: sample selection label used in plot filenames.
         """
-        if df.empty:
-            self.util.warn("plot_distributions: empty DataFrame, nothing to plot")
-            return
-        class_label, df = self._check_binning("class_label", df)
-        value_counts_conf = self.util.config_val("EXPL", "value_counts", False)
-        if not isinstance(value_counts_conf, str):
-            value_counts_conf = str(value_counts_conf)
-        attributes = ast.literal_eval(value_counts_conf)
-        # always plot the distribution of the main attribute
-        filename = f"{class_label}_distribution"
-        if self.util.is_categorical(df[class_label]):
-            ax = df[class_label].value_counts().plot(kind="bar")
+        filename = f"{column}_distribution"
+        if self.util.is_categorical(df[column]):
+            ax = df[column].value_counts().plot(kind="bar")
         else:
             # for continuous variables, also add a discretized version
-            binned_data = self.util.continuous_to_categorical(df[class_label])
+            binned_data = self.util.continuous_to_categorical(df[column])
             ax = binned_data.value_counts().plot(kind="bar")
-            filename_binned = f"{class_label}_discreet"
+            filename_binned = f"{column}_discreet"
             self.save_plot(
                 ax,
                 "Sample value counts",
@@ -199,7 +187,7 @@ class Plots(ContextAware):
                 type_s,
             )
             dist_type = self.util.config_val("EXPL", "dist_type", "hist")
-            ax = df[class_label].plot(kind=dist_type)
+            ax = df[column].plot(kind=dist_type)
 
         self.save_plot(
             ax,
@@ -209,17 +197,45 @@ class Plots(ContextAware):
             type_s,
         )
 
+    def plot_distributions(self, df: pd.DataFrame, type_s: str = "samples"):
+        """Plot distributions of attributes against the target variable.
+
+        For each attribute in EXPL.value_counts, produces a correlation plot and,
+        when one column is categorical and the other is continuous, also runs
+        Kruskal-Wallis + pairwise t-tests and saves results to the res folder.
+        If the data has no target, single attributes are plotted on their own.
+
+        Args:
+            df: DataFrame with class_label and attribute columns.
+            type_s: sample selection label used in plot filenames.
+        """
+        if df.empty:
+            self.util.warn("plot_distributions: empty DataFrame, nothing to plot")
+            return
+        has_target = "class_label" in df.columns
+        value_counts_conf = self.util.config_val("EXPL", "value_counts", False)
+        if not isinstance(value_counts_conf, str):
+            value_counts_conf = str(value_counts_conf)
+        attributes = ast.literal_eval(value_counts_conf)
+        if has_target:
+            # always plot the distribution of the main attribute
+            class_label, df = self._check_binning("class_label", df)
+            self._plot_distribution_of(df, class_label, type_s)
+
         res_dir = self.util.get_path("res_dir")
         for att in attributes:
             if len(att) == 1:
                 att1 = att[0]
                 if att1 == self.target:
                     self.util.debug(f"no need to correlate {att1} with itself")
-                    return
+                    continue
                 if att1 not in df:
                     self.util.error(f"unknown feature: {att1}")
                 att1, df = self._check_binning(att1, df)
                 self.util.debug(f"plotting {att1}")
+                if not has_target:
+                    self._plot_distribution_of(df, att1, type_s)
+                    continue
                 filename = f"{self.target}-{att1}"
                 if self.util.is_categorical(df[class_label]):
                     if self.util.is_categorical(df[att1]):
@@ -254,7 +270,7 @@ class Plots(ContextAware):
                 att2 = att[1]
                 if att1 == self.target or att2 == self.target:
                     self.util.debug(f"no need to correlate {self.target} with itself")
-                    return
+                    continue
                 if att1 not in df:
                     self.util.error(f"unknown feature: {att1}")
                 if att2 not in df:
@@ -263,8 +279,9 @@ class Plots(ContextAware):
                 att2, df = self._check_binning(att2, df)
                 self.util.debug(f"plotting {att}")
                 filename = f"{att1}-{att2}"
-                filename = f"{self.target}-{filename}"
-                if self.util.is_categorical(df["class_label"]):
+                if has_target:
+                    filename = f"{self.target}-{filename}"
+                if not has_target or self.util.is_categorical(df["class_label"]):
                     if self.util.is_categorical(df[att1]):
                         if self.util.is_categorical(df[att2]):
                             # class_label = cat, att1 = cat, att2 = cat
@@ -276,6 +293,8 @@ class Plots(ContextAware):
                         if self.util.is_categorical(df[att2]):
                             # class_label = cat, att1 = cont, att2 = cat
                             ax, caption = self.plotcatcont(df, att2, att1, att2, type_s)
+                        elif not has_target:
+                            ax, caption = self._plot2cont(df, att1, att2, type_s)
                         else:
                             # class_label = cat, att1 = cont, att2 = cont
                             ax, caption = self._plot2cont_cat(

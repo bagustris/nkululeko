@@ -8,7 +8,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from nkululeko.export import _process_split
+from nkululeko.export import _process_split, main
+from nkululeko.utils.errors import NkululukoError
 
 SR = 16000
 
@@ -85,3 +86,61 @@ def test_segments_as_files(audio_dir):
         assert start.total_seconds() == 0
         assert end.total_seconds() == duration
         assert audiofile.duration(os.path.join("exported", file)) == duration
+
+
+@pytest.mark.parametrize("orig_root", ["./data", "ABSOLUTE", "other/../data"])
+def test_other_ways_to_write_orig_root(audio_dir, orig_root):
+    if orig_root == "ABSOLUTE":
+        orig_root = str(audio_dir / "data")
+    df = _df([("a", 0, 1)])
+    result = _process_split(df, "train", False, "exported", orig_root)
+    assert result.index[0][0] == "data/a/1.wav"
+
+
+def test_orig_root_as_part_of_the_path(audio_dir, monkeypatch):
+    df = _df([("a", 0, 1)])
+    df.index = audformat.segmented_index([str(audio_dir / "data/a/1.wav")], [0], [1])
+    (audio_dir / "elsewhere").mkdir()
+    monkeypatch.chdir(audio_dir / "elsewhere")
+    result = _process_split(df, "train", False, "exported", "data")
+    assert result.index[0][0] == "data/a/1.wav"
+
+
+def test_wrong_orig_root(audio_dir):
+    with pytest.raises(NkululukoError, match="orig_root ./other .* data/a"):
+        _process_split(_df([("a", 0, 1)]), "train", False, "exported", "./other")
+
+
+class TestMain:
+    def _run(self, audio_dir, monkeypatch, export, folder):
+        config = "[EXP]\nroot = ./res/\nname = x\ntraindevtest = True\n[DATA]\n"
+        config += "databases = ['train', 'dev', 'test']\ntarget = label\n"
+        config += "labels = ['x', 'y']\n"
+        for name, split in (("a", "train"), ("b", "dev"), ("c", "test")):
+            rows = f"file,label\ndata/{name}/1.wav,x\ndata/{name}/2.wav,y\n"
+            audiofile.write(f"data/{name}/2.wav", np.zeros(SR, "float32"), SR)
+            (audio_dir / f"{split}.csv").write_text(rows)
+            config += f"{split} = ./{split}.csv\n{split}.type = csv\n"
+            config += f"{split}.absolute_path = False\n"
+            config += f"{split}.split_strategy = {split}\n"
+        (audio_dir / "exp.ini").write_text(f"{config}[EXPORT]\n{export}\n")
+        monkeypatch.setattr("sys.argv", ["export"])
+        main()
+        return pd.read_csv(audio_dir / folder / "export.csv")
+
+    @pytest.mark.parametrize(
+        "option, folder",
+        [
+            ("target_root = ./new/", "new"),
+            ("root = ./old/", "old"),
+            ("root = ./old/\ntarget_root = ./new/", "new"),
+            ("", "exported_data"),
+        ],
+    )
+    def test_folder_and_default_orig_root(self, audio_dir, monkeypatch, option, folder):
+        df = self._run(audio_dir, monkeypatch, option, folder)
+        # the common folder of all files is used if there is no orig_root
+        assert os.path.isfile(audio_dir / folder / "data/a/1.wav")
+        # all splits are exported, with their labels
+        assert dict(df["split"].value_counts()) == {"train": 2, "dev": 2, "test": 2}
+        assert set(df["label"]) == {"x", "y"}

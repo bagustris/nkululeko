@@ -387,6 +387,21 @@ class TestSegmentSilence(unittest.TestCase):
         result = self.segment_silence(df, with_borders=False)
         self.assertEqual(len(result), 0)
 
+    def test_segment_silence_segment_within_another(self):
+        """The gap starts after the latest end, not after the last segment."""
+        df = self._make_seg_df(
+            [("f.wav", 0.0, 3.0), ("f.wav", 1.0, 2.0), ("f.wav", 4.0, 5.0)]
+        )
+        result = self.segment_silence(df, with_borders=False)
+        self.assertEqual(
+            list(result.index), [("f.wav", timedelta(seconds=3), timedelta(seconds=4))]
+        )
+
+    def test_segment_silence_with_borders_overlap_at_the_end(self):
+        df = self._make_seg_df([("f.wav", 0.0, 3.0), ("f.wav", 1.0, 2.0)])
+        result = self.segment_silence(df, with_borders=True)
+        self.assertEqual(len(result), 0)
+
     def test_segment_silence_empty(self):
         """An empty input DataFrame returns an empty DataFrame."""
         df = self._make_seg_df([])

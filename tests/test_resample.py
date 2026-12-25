@@ -233,3 +233,25 @@ class TestResampleWithoutTarget:
             new_file = file.replace(".wav", "_16kHz.wav")
             assert audiofile.sampling_rate(new_file) == 16000
         assert len(pd.read_csv("resampled.csv")) == 2
+
+
+def test_target_file_has_the_labels(monkeypatch, tmp_path):
+    """RESAMPLE.target was ignored, and the labels were written as numbers."""
+    monkeypatch.chdir(tmp_path)
+    rows = ["file,emotion"]
+    for name, emotion in (("a", "happy"), ("b", "angry")):
+        audiofile.write(f"{name}.wav", np.zeros(4410, "float32"), 44100)
+        rows.append(f"{name}.wav,{emotion}")
+    (tmp_path / "x.csv").write_text("\n".join(rows))
+    (tmp_path / "exp.ini").write_text(
+        "[EXP]\nroot = ./res/\nname = x\n[DATA]\ndatabases = ['x']\nx = ./x.csv\n"
+        "x.type = csv\nx.absolute_path = False\nx.split_strategy = train\n"
+        "target = emotion\nlabels = ['angry', 'happy']\n"
+        "[RESAMPLE]\ntarget = my_list.csv\n"
+    )
+    with patch.object(sys, "argv", ["resample"]):
+        main()
+    df = pd.read_csv("my_list.csv")
+    assert list(df["emotion"]) == ["happy", "angry"]
+    assert "class_label" not in df.columns
+    assert not (tmp_path / "resampled.csv").exists()

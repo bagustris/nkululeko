@@ -6,8 +6,10 @@
 
 from __future__ import annotations
 
+import contextlib
 import glob
 import os
+import tempfile
 from pathlib import Path
 from typing import Any
 from typing import List
@@ -27,7 +29,28 @@ __all__ = [
     "concat_files",
     "safe_path",
     "mirror_relpath",
+    "temporary_config",
 ]
+
+
+@contextlib.contextmanager
+def temporary_config(config):
+    """Write a configuration to a temporary file and return its path.
+
+    Each call uses its own file, so that experiments that are started in the
+    same folder don't read each other's configuration.
+
+    Args:
+        config: the ConfigParser object to write.
+
+    Yields:
+        str: path to the file, which is removed afterwards.
+    """
+    with tempfile.TemporaryDirectory() as folder:
+        path = os.path.join(folder, "tmp.ini")
+        with open(path, "w") as config_file:
+            config.write(config_file)
+        yield path
 
 
 def find_files(

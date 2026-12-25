@@ -158,7 +158,7 @@ def main():
             df = _select_samples(expr, util, sample_selection)
             util.debug(f"resampling {sample_selection}: {df.shape[0]} samples")
             replace = util.config_val("RESAMPLE", "replace", "False")
-            rs = Resampler(df, replace=replace)
+            rs = Resampler(df, replace=replace, not_testing=False)
             rs.resample()
     except NkululukoError as e:
         print(str(e))

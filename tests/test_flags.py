@@ -369,3 +369,23 @@ def test_get_importance_log_reg_cached(tmp_path):
     assert importance is not None
     assert importance.shape == (2,)  # two features
     np.testing.assert_array_equal(importance2, sentinel)
+
+
+@pytest.mark.parametrize("args, feats", [([], "['os']"), (["--feat", "praat"], "['praat']")])
+def test_config_of_a_single_experiment(args, feats, tmp_path):
+    """The default feature type gave "['['os']']", which can't be parsed."""
+    from nkululeko import flags
+
+    config_file = tmp_path / "exp.ini"
+    config_file.write_text("[EXP]\nname = x\n[DATA]\n[FEATS]\n[MODEL]\n")
+    seen = {}
+
+    def fake_nkulu(tmp_config):
+        config = configparser.ConfigParser()
+        config.read(tmp_config)
+        seen["feats"] = config["FEATS"]["type"]
+        return 0.5, 1
+
+    with patch.object(flags, "nkulu", fake_nkulu):
+        assert flags.doit(["--config", str(config_file), *args]) == (0.5, 1)
+    assert seen["feats"] == feats

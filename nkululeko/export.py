@@ -18,14 +18,38 @@ from nkululeko.utils.errors import NkululukoError
 from nkululeko.utils.util import Util
 
 
+def _common_folder(dfs):
+    """Return the folder that contains all files of the dataframes."""
+    files = {file for df in dfs if not df.empty for file, _, _ in df.index}
+    folders = [os.path.abspath(os.path.dirname(file)) for file in files]
+    return os.path.commonpath(folders) if folders else "."
+
+
+def _relative_dir(file_dir, orig_root):
+    """Return the path from orig_root to file_dir.
+
+    orig_root can also be a part of the path of file_dir, for example the name
+    of a folder.
+    """
+    rel_dir = os.path.relpath(file_dir or ".", orig_root)
+    if rel_dir.split(os.sep)[0] != "..":
+        return rel_dir
+    folders = os.path.normpath(file_dir).split(os.sep)
+    root = os.path.normpath(orig_root).split(os.sep)
+    for i in range(len(folders) - len(root) + 1):
+        if folders[i : i + len(root)] == root:
+            return os.path.join(".", *folders[i + len(root) :])
+    raise NkululukoError(
+        f"ERROR: export: [EXPORT] orig_root {orig_root} is not a parent folder of"
+        f" {file_dir}"
+    )
+
+
 def _export_file(file, file_dir, file_name, target_root, orig_root):
     """Build the destination path for an exported file and return its
     target-root-relative path."""
-    orig_root = orig_root.rstrip("/")
     wav_folder = f"{target_root}/{os.path.basename(os.path.normpath(orig_root))}"
-    audeer.mkdir(wav_folder)
-    new_rel_path = file_dir[file_dir.index(orig_root) + 1 + len(orig_root) :]
-    new_file_path = f"{wav_folder}/{new_rel_path}"
+    new_file_path = f"{wav_folder}/{_relative_dir(file_dir, orig_root)}"
     audeer.mkdir(new_file_path)
     new_file_name = f"{new_file_path}/{file_name}"
     return new_file_name
@@ -97,17 +121,24 @@ def main():
 
         # split into train and test
         expr.fill_train_and_tests()
-        util.debug(f"train shape : {expr.df_train.shape}, test shape:{expr.df_test.shape}")
+        util.debug(
+            f"train shape : {expr.df_train.shape}, test shape:{expr.df_test.shape}"
+        )
 
         # export
-        df_train = expr.df_train
-        df_test = expr.df_test
-        target_root = util.config_val("EXPORT", "root", "./exported_data/")
+        splits = {"train": expr.df_train, "test": expr.df_test}
+        if expr.df_dev is not None:
+            splits["dev"] = expr.df_dev
+        # "root" is the former name of "target_root"
+        root = util.config_val("EXPORT", "root", "./exported_data/")
+        target_root = util.config_val("EXPORT", "target_root", root)
         orig_root = util.config_val("EXPORT", "orig_root", None)
+        if not orig_root:
+            orig_root = _common_folder(splits.values())
+            util.debug(f"using {orig_root} as orig_root")
         data_name = util.config_val("EXPORT", "data_name", "export")
         segments_as_files = util.config_val_bool("EXPORT", "segments_as_files", False)
         audeer.mkdir(target_root)
-        splits = {"train": df_train, "test": df_test}
         df_all = pd.DataFrame()
         for split, df in splits.items():
             df = _process_split(df, split, segments_as_files, target_root, orig_root)
@@ -119,7 +150,9 @@ def main():
             df_all = df_all.rename(columns={"class_label": target})
 
         df_all.to_csv(f"{target_root}/{data_name}.csv")
-        util.debug(f"saved {data_name}.csv to {target_root}, {df.shape[0]} samples.")
+        util.debug(
+            f"saved {data_name}.csv to {target_root}, {df_all.shape[0]} samples."
+        )
 
         print("DONE")
     except NkululukoError as e:

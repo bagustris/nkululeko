@@ -720,6 +720,8 @@ Settings for the recurrent-network model types `[MODEL] type = lstm` (classifica
 
 Feature exploration and visualisation options, used by the `explore` module.
 
+If the data has no *target* yet (see the [DATA section](#data)), *value_counts* plots the distributions of the columns and their correlations with each other, and *scatter* needs *scatter.target*. *feature_distributions* and *shap* only work with a target.
+
 * **feature_distributions**: plot distributions for features and analyze importance
   * feature_distributions = False
   * possible values: True, False; `all` and `top` mean the same as True
@@ -775,9 +777,9 @@ Note: a generic *audmodel_pred* predictor also exists, reusing the same `FEATS.a
 
 Options for exporting the dataset (audio files and annotations) to a new location or format.
 
-* **target_root**: New root directory for the database, will be created
+* **target_root**: New root directory for the database, will be created. The former name of this option, *root*, still works.
   * target_root = ./exported_data/
-* **orig_root**: Path to folder that is parent to the original audio files
+* **orig_root**: Path to folder that is parent to the original audio files (default: the folder that contains all files)
   * orig_root = ../data/emodb/wav
 * **data_name**: Name for the CSV file
   * data_name = exported_database

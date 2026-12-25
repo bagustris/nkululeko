@@ -25,7 +25,8 @@ class FeatureAnalyser(ContextAware):
         self.util = Util("feats_analyser", context=context)
         self.context = self.util.context
         self.target = self.util.config_val("DATA", "target", "emotion")
-        self.labels = df_labels[self.target]
+        # None if there is no target
+        self.labels = df_labels.get(self.target)
         # self.labels = df_labels["class_label"]
         self.df_labels = df_labels
 
