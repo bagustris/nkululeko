@@ -85,6 +85,26 @@ class TestExperimentSetGlobals:
         assert experiment.context is context
         assert experiment.context.config is mock_config
 
+    def test_load_keeps_settings_of_the_current_config(self, mock_config, tmp_path):
+        """A database that is only in DATA.tests of the current configuration
+        was read with the settings of the saved one, which doesn't know it."""
+        from nkululeko.experiment import Experiment
+        from nkululeko.utils.pickle_integrity import save_checksum
+
+        saved_util = Experiment(mock_config).util
+        save_path = tmp_path / "experiment.pkl"
+        with open(save_path, "wb") as file:
+            pickle.dump({"util": saved_util, "labels": ["happy"]}, file)
+        save_checksum(str(save_path))
+        config = configparser.ConfigParser()
+        config.read_dict(mock_config)
+        config["DATA"]["new_db.type"] = "csv"
+        experiment = Experiment(config)
+
+        experiment.load(str(save_path))
+
+        assert experiment.util.config_val_data("new_db", "type", "audformat") == "csv"
+
 
 class TestExperimentImportCsv:
     """Test the _import_csv method."""

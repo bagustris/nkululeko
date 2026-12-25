@@ -8,6 +8,7 @@ import shutil
 import sys
 
 import audeer
+import audformat
 import audiofile
 import pandas as pd
 
@@ -20,6 +21,7 @@ from nkululeko.utils.util import Util
 def _export_file(file, file_dir, file_name, target_root, orig_root):
     """Build the destination path for an exported file and return its
     target-root-relative path."""
+    orig_root = orig_root.rstrip("/")
     wav_folder = f"{target_root}/{os.path.basename(os.path.normpath(orig_root))}"
     audeer.mkdir(wav_folder)
     new_rel_path = file_dir[file_dir.index(orig_root) + 1 + len(orig_root) :]
@@ -32,9 +34,9 @@ def _export_file(file, file_dir, file_name, target_root, orig_root):
 def _process_split(df, split, segments_as_files, target_root, orig_root):
     """Export the audio of one split and return the dataframe re-indexed to the
     exported file paths."""
-    files = []
+    files, starts, ends = [], [], []
     for file, start, end in df.index.to_list():
-        file_dir = os.path.dirname(file)
+        file_dir, file_name = os.path.split(file)
         if segments_as_files:
             signal, sampling_rate = audiofile.read(
                 file,
@@ -42,20 +44,26 @@ def _process_split(df, split, segments_as_files, target_root, orig_root):
                 duration=(end - start).total_seconds(),
                 always_2d=True,
             )
-            file_name = os.path.splitext(file)[0] + "_" + str(start.total_seconds()) + ".wav"
+            file_name = (
+                f"{os.path.splitext(file_name)[0]}"
+                f"_{start.total_seconds()}-{end.total_seconds()}.wav"
+            )
             new_file_name = _export_file(
                 file, file_dir, file_name, target_root, orig_root
             )
             audiofile.write(new_file_name, signal, sampling_rate)
+            # the new file contains nothing but the segment
+            start, end = pd.Timedelta(0), end - start
         else:
-            file_name = os.path.basename(file)
             new_file_name = _export_file(
                 file, file_dir, file_name, target_root, orig_root
             )
             if not os.path.exists(new_file_name):
                 shutil.copyfile(file, new_file_name)
         files.append(os.path.relpath(new_file_name, target_root))
-    df = df.set_index(df.index.set_levels(files, level="file"))
+        starts.append(start)
+        ends.append(end)
+    df = df.set_index(audformat.segmented_index(files, starts, ends))
     df["split"] = split
     return df
 

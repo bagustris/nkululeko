@@ -160,3 +160,12 @@ class TestPlotDistributionsStats:
         with open(res_file) as f:
             lines = [l for l in f.read().splitlines() if l.startswith("overall:")]
         assert len(lines) == 1, f"Expected 1 overall: line, got {len(lines)}"
+
+
+def test_plot_durations_without_samples():
+    """nkululeko.segment plots the silent gaps, but there may be none."""
+    from nkululeko.plots import Plots
+
+    df = pd.DataFrame({"class_label": [], "duration": []})
+    Plots().plot_durations(df, "silence_durations", "all")
+    glob_conf.report.add_item.assert_not_called()

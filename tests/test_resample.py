@@ -8,6 +8,8 @@ user to always pass --file, --folder, or an explicit --config.
 import sys
 from unittest.mock import MagicMock, patch
 
+import audiofile
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -202,3 +204,32 @@ class TestResampleSampleSelectionDev:
                 df_test=_df(3),
                 df_dev=None,
             )
+
+
+class TestResampleWithoutTarget:
+    """Regression for https://github.com/felixbur/nkululeko/issues/72: a list
+    of files is enough, no target, split or [EXP] section is needed."""
+
+    @pytest.mark.parametrize(
+        "exp_section",
+        ["", "[EXP]\nroot = ./\nname = x\n", "[EXP]\nsample_selection = train\n"],
+    )
+    def test_resamples_all_files(self, exp_section, monkeypatch, tmp_path):
+        monkeypatch.chdir(tmp_path)
+        files = ["b.wav", "a.wav"]
+        for file in files:
+            audiofile.write(file, np.zeros(4410, "float32"), 44100)
+        pd.DataFrame({"file": files}).to_csv("x.csv", index=False)
+        if "sample_selection" in exp_section:
+            exp_section += "root = ./\nname = x\n"
+        (tmp_path / "exp.ini").write_text(
+            f"{exp_section}[DATA]\ndatabases = ['train']\ntrain = ./x.csv\n"
+            "train.type = csv\ntrain.absolute_path = False\n"
+            "train.split_strategy = train\n"
+        )
+        with patch.object(sys, "argv", ["resample"]):
+            main()
+        for file in files:
+            new_file = file.replace(".wav", "_16kHz.wav")
+            assert audiofile.sampling_rate(new_file) == 16000
+        assert len(pd.read_csv("resampled.csv")) == 2

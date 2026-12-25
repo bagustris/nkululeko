@@ -128,6 +128,7 @@ class Experiment:
         self.util.debug(f"target: {self.target}")
         # print keys/column
         dbs = ",".join(list(self.datasets.keys()))
+        self.datasplitter = Datasplitter(self.datasets, context=self.context)
         # Support both None and 'none' for backward compatibility
         if self.target is None or self.target == "none":
             self.util.debug(f"loaded databases {dbs}")
@@ -143,7 +144,6 @@ class Experiment:
         self.util.debug(f"Labels (from database): {auto_labels}")
         self.context.labels = self.labels
         self.util.debug(f"loaded databases {dbs}")
-        self.datasplitter = Datasplitter(self.datasets, context=self.context)
 
     def _import_csv(self, storage):
         return read_cached_df(storage, self.target)
@@ -832,7 +832,9 @@ class Experiment:
             f.close()
         except EOFError as eof:
             self.util.error(f"can't open file {filename}: {eof}")
+        # keep the current configuration, e.g. for the databases in DATA.tests
         tmp_dict.pop("context", None)
+        tmp_dict.pop("util", None)
         self.__dict__.update(tmp_dict)
         self.context = context
         self.context.labels = self.labels

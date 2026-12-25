@@ -651,7 +651,7 @@ Settings specific to `[MODEL] type = finetune` - finetuning a pretrained transfo
   * layer_pooling = weighted
   * possible values:
     * **last**: only the final encoder layer's hidden states (default)
-    * **weighted**: a learnable, softmax-normalized scalar per layer combines every layer's hidden states - the SUPERB-benchmark "weighted sum of hidden states" technique, useful when relevant signal isn't concentrated in the last layer
+    * **weighted**: a learnable, softmax-normalized scalar per layer combines every layer's hidden states - the SUPERB-benchmark "weighted sum of hidden states" technique, useful when relevant signal isn't concentrated in the last layer. Turns off LayerDrop (randomly skipping layers in training)
 * **warmup_ratio**: fraction of total training steps spent linearly ramping the learning rate up from 0 before the (also linear) decay begins
   * warmup_ratio = 0.1
   * default: 0 (no warmup at all - the full learning rate hits the head and pretrained backbone simultaneously from step 1)
@@ -830,7 +830,7 @@ Plot styling and output options for result figures.
 
 ### RESAMPLE
 
-Audio resampling settings for converting sample rates across a dataset.
+Audio resampling settings for converting sample rates across a dataset. A list of databases in the [DATA section](#data) is enough, no *target* is needed.
 
 * **replace**: whether samples should be replaced right where they are, or copies done and a new dataframe given
   * replace = False

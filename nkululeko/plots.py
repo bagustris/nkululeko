@@ -603,6 +603,9 @@ class Plots(ContextAware):
             sample_selection: label appended to the filename and used in the title.
             caption: optional report item caption; defaults to an empty string.
         """
+        if df.empty:
+            self.util.debug(f"no samples, skipping the plot of {filename}")
+            return
         title = ""
         # one up because of the runs
         fig_dir = os.path.join(self.util.get_path("fig_dir"), "..")

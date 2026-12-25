@@ -6,12 +6,12 @@ This is a contributor-facing cross-check, not user documentation - see [ini_file
 
 **⚠ 28 key(s) have inconsistent defaults across call sites:**
 
-* `'DATA'.'target'`: `'emotion'` (nkululeko/augment.py:89), `'emotion'` (nkululeko/augmenting/resampler.py:100), `'emotion'` (nkululeko/bundle.py:58), `'emotion'` (nkululeko/bundle.py:220), `None` (nkululeko/data/dataset.py:35), `None` (nkululeko/data/dataset_csv.py:104), `None` (nkululeko/experiment.py:124), `'emotion'` (nkululeko/experiment.py:642), `'emotion'` (nkululeko/experiment.py:652), `'emotion'` (nkululeko/experiment.py:662), `'emotion'` (nkululeko/export.py:108), `'emotion'` (nkululeko/feat_extract/feats_analyser.py:27), `'emotion'` (nkululeko/models/model.py:230), `'emotion'` (nkululeko/plots.py:31), `'class_label'` (nkululeko/plots.py:993), `'emotion'` (nkululeko/testing_predictor.py:71), `None` (nkululeko/utils/util.py:710)
+* `'DATA'.'target'`: `'emotion'` (nkululeko/augment.py:89), `'emotion'` (nkululeko/augmenting/resampler.py:100), `'emotion'` (nkululeko/bundle.py:58), `'emotion'` (nkululeko/bundle.py:220), `None` (nkululeko/data/dataset.py:35), `None` (nkululeko/data/dataset_csv.py:104), `None` (nkululeko/experiment.py:124), `'emotion'` (nkululeko/experiment.py:642), `'emotion'` (nkululeko/experiment.py:652), `'emotion'` (nkululeko/experiment.py:662), `'emotion'` (nkululeko/export.py:116), `'emotion'` (nkululeko/feat_extract/feats_analyser.py:27), `'emotion'` (nkululeko/models/model.py:230), `'emotion'` (nkululeko/plots.py:31), `'class_label'` (nkululeko/plots.py:996), `'emotion'` (nkululeko/testing_predictor.py:71), `None` (nkululeko/utils/util.py:710)
 * `'DATA'.'tests'`: `'False'` (nkululeko/data/dataset.py:915), `False` (nkululeko/nkululeko.py:47), `False` (nkululeko/testing_predictor.py:59)
 * `'DATA'.'type'`: `False` (nkululeko/data/dataset.py:1015), `'dummy'` (nkululeko/data/datasplitter.py:267)
 * `'EXP'.'epochs'`: `1` (nkululeko/modelrunner.py:194), `1` (nkululeko/models/model_tuned.py:66), `'50'` (nkululeko/optimizers/scheduler_factory.py:84)
 * `'EXP'.'language'`: `'en'` (nkululeko/autopredict/ap_text.py:31), `False` (nkululeko/bundle.py:103)
-* `'EXP'.'sample_selection'`: `'all'` (nkululeko/data/datasplitter.py:64), `'train'` (nkululeko/experiment.py:497), `'all'` (nkululeko/experiment.py:516), `'all'` (nkululeko/feat_extract/feats_analyser.py:427), `'all'` (nkululeko/plots.py:732), `'all'` (nkululeko/predict.py:586), `'all'` (nkululeko/resample.py:126), `'all'` (nkululeko/segment.py:242)
+* `'EXP'.'sample_selection'`: `'all'` (nkululeko/data/datasplitter.py:64), `'train'` (nkululeko/experiment.py:497), `'all'` (nkululeko/experiment.py:516), `'all'` (nkululeko/feat_extract/feats_analyser.py:427), `'all'` (nkululeko/plots.py:735), `'all'` (nkululeko/predict.py:586), `'all'` (nkululeko/resample.py:157), `'all'` (nkululeko/segment.py:242)
 * `'EXP'.'traindevtest'`: `False` (nkululeko/experiment.py:55), `'False'` (nkululeko/models/model_xgb.py:74), `False` (nkululeko/runmanager.py:61)
 * `'EXP'.'type'`: `None` (nkululeko/data/dataset.py:188), `'classification'` (nkululeko/utils/util.py:322)
 * `'EXPL'.'dist_type'`: `'hist'` (nkululeko/plots.py:201), `'kde'` (nkululeko/plots.py:521)
@@ -60,7 +60,7 @@ This is a contributor-facing cross-check, not user documentation - see [ini_file
 | 'DATA' | 'filter' | `False` | nkululeko/filter_data.py:148 |
 | 'DATA' | 'label_data' | `False` | nkululeko/experiment.py:765, nkululeko/testing_predictor.py:31 |
 | 'DATA' | 'label_result' | `False` | nkululeko/experiment.py:766 |
-| 'DATA' | 'labels' | `False` | nkululeko/data/dataset.py:995, nkululeko/experiment.py:135 |
+| 'DATA' | 'labels' | `False` | nkululeko/data/dataset.py:995, nkululeko/experiment.py:136 |
 | 'DATA' | 'limit_samples' | `False` | nkululeko/filter_data.py:26 |
 | 'DATA' | 'limit_samples_per_speaker' | `False` | nkululeko/filter_data.py:49 |
 | 'DATA' | 'max_duration_of_sample' | `False` | nkululeko/filter_data.py:89 |
@@ -91,7 +91,7 @@ This is a contributor-facing cross-check, not user documentation - see [ini_file
 | 'EXP' | 'type' | `'classification'` / `None` | nkululeko/data/dataset.py:188, nkululeko/utils/util.py:322 |
 | 'EXPL' | 'dist_type' | `'hist'` / `'kde'` | nkululeko/plots.py:201, nkululeko/plots.py:521 |
 | 'EXPL' | 'feature_distributions' | `'False'` | nkululeko/utils/util.py:614 |
-| 'EXPL' | 'ignore_gender' | `False` | nkululeko/plots.py:898 |
+| 'EXPL' | 'ignore_gender' | `False` | nkululeko/plots.py:901 |
 | 'EXPL' | 'max_feats' | `'10'` | nkululeko/feat_extract/feats_analyser.py:205 |
 | 'EXPL' | 'model' | `"['log_reg']"` / `False` | nkululeko/explore.py:158, nkululeko/feat_extract/feats_analyser.py:203 |
 | 'EXPL' | 'pca' | `False` | nkululeko/experiment.py:660, nkululeko/explore.py:155 |
@@ -102,7 +102,7 @@ This is a contributor-facing cross-check, not user documentation - see [ini_file
 | 'EXPL' | 'print_stats' | `False` | nkululeko/plots.py:35, nkululeko/reporting/run_plotter.py:44 |
 | 'EXPL' | 'regplot' | `None` | nkululeko/feat_extract/feats_analyser.py:430 |
 | 'EXPL' | 'scatter' | `'False'` | nkululeko/experiment.py:580, nkululeko/explore.py:156 |
-| 'EXPL' | 'scatter.dim' | `2` | nkululeko/plots.py:729 |
+| 'EXPL' | 'scatter.dim' | `2` | nkululeko/plots.py:732 |
 | 'EXPL' | 'scatter.target' | `default_scatter_target` | nkululeko/experiment.py:593 |
 | 'EXPL' | 'shap' | `False` | nkululeko/experiment.py:571, nkululeko/explore.py:157, nkululeko/flags.py:297 |
 | 'EXPL' | 'spotlight' | `False` | nkululeko/experiment.py:542 |
@@ -111,10 +111,10 @@ This is a contributor-facing cross-check, not user documentation - see [ini_file
 | 'EXPL' | 'value_counts' | `False` | nkululeko/experiment.py:533, nkululeko/plots.py:181 |
 | 'EXPL' | <f'{att}.bin_reals'> | `False` | nkululeko/plots.py:418 |
 | 'EXPORT' | 'bundle_path' | `os.path.join(expr.root, expr.name, 'export')` | nkululeko/bundle.py:235 |
-| 'EXPORT' | 'data_name' | `'export'` | nkululeko/export.py:99 |
-| 'EXPORT' | 'orig_root' | `None` | nkululeko/export.py:98 |
-| 'EXPORT' | 'root' | `'./exported_data/'` | nkululeko/export.py:97 |
-| 'EXPORT' | 'segments_as_files' | `False` | nkululeko/export.py:100 |
+| 'EXPORT' | 'data_name' | `'export'` | nkululeko/export.py:107 |
+| 'EXPORT' | 'orig_root' | `None` | nkululeko/export.py:106 |
+| 'EXPORT' | 'root' | `'./exported_data/'` | nkululeko/export.py:105 |
+| 'EXPORT' | 'segments_as_files' | `False` | nkululeko/export.py:108 |
 | 'FEATS' | 'Spkrec.model' | `f'speechbrain/{self.feat_type}'` | nkululeko/feat_extract/feats_spkrec.py:39 |
 | 'FEATS' | 'WavLM.model' | `f'microsoft/{self.feat_type}'` | nkululeko/feat_extract/feats_wavlm.py:40 |
 | 'FEATS' | 'agender.model' | `'./audmodel_agender/'` | nkululeko/feat_extract/feats_agender.py:29, nkululeko/feat_extract/feats_agender_agender.py:27 |
@@ -232,7 +232,7 @@ This is a contributor-facing cross-check, not user documentation - see [ini_file
 | 'MODEL' | 'nan_strategy' | `'zero'` | nkululeko/models/model.py:660 |
 | 'MODEL' | 'only_test' | `False` | nkululeko/modelrunner.py:186 |
 | 'MODEL' | 'optimizer' | `default_optimizer` | nkululeko/optimizers/optimizer_factory.py:40 |
-| 'MODEL' | 'patience' | `False` | nkululeko/modelrunner.py:199, nkululeko/models/model_tuned.py:158 |
+| 'MODEL' | 'patience' | `False` | nkululeko/modelrunner.py:199, nkululeko/models/model_tuned.py:185 |
 | 'MODEL' | 'random_seed' | `'False'` | nkululeko/models/model_aasist.py:147, nkululeko/models/model_adm.py:53, nkululeko/models/model_mlp.py:34, +3 more |
 | 'MODEL' | 'sam' | `False` | nkululeko/modelrunner.py:435, nkululeko/optimizers/optimizer_factory.py:41, nkululeko/utils/naming.py:279 |
 | 'MODEL' | 'sam_rho' | `'0.05'` | nkululeko/utils/naming.py:264 |
@@ -256,7 +256,7 @@ This is a contributor-facing cross-check, not user documentation - see [ini_file
 | 'PLOT' | 'fill_areas' | `False` | nkululeko/plots.py:522 |
 | 'PLOT' | 'format' | `'png'` | nkululeko/feat_extract/feats_analyser.py:149, nkululeko/feat_extract/feats_analyser.py:378, nkululeko/plots.py:30, +2 more |
 | 'PLOT' | 'fps' | `'1'` | nkululeko/reporting/reporter.py:885 |
-| 'PLOT' | 'kind' | `'violin'` | nkululeko/plots.py:884 |
+| 'PLOT' | 'kind' | `'violin'` | nkululeko/plots.py:887 |
 | 'PLOT' | 'name' | `plot_name_suggest` | nkululeko/experiment.py:278, nkululeko/reporting/reporter.py:898, nkululeko/runmanager.py:125, +7 more |
 | 'PLOT' | 'runs_compare' | `False` | nkululeko/experiment.py:753 |
 | 'PLOT' | 'titles' | `True` | nkululeko/plots.py:34, nkululeko/reporting/run_plotter.py:21 |
@@ -270,7 +270,7 @@ This is a contributor-facing cross-check, not user documentation - see [ini_file
 | 'REPORT' | 'latex' | `'nkululeko_latex'` / `False` | nkululeko/experiment.py:91, nkululeko/reporting/latex_writer.py:39 |
 | 'REPORT' | 'show' | `'False'` / `False` | nkululeko/experiment.py:89, nkululeko/reporting/report.py:33 |
 | 'REPORT' | 'title' | `'Nkululeko report'` | nkululeko/reporting/latex_writer.py:15 |
-| 'RESAMPLE' | 'replace' | `'False'` | nkululeko/augmenting/resampler.py:36, nkululeko/resample.py:149 |
+| 'RESAMPLE' | 'replace' | `'False'` | nkululeko/augmenting/resampler.py:36, nkululeko/resample.py:160 |
 | 'RESAMPLE' | 'target' | `'resampled.csv'` | nkululeko/augmenting/resampler.py:96 |
 | 'RNN' | 'batch_size' | `'32'` | nkululeko/models/rnn_config.py:66 |
 | 'RNN' | 'bidirectional' | `False` | nkululeko/models/rnn_config.py:59 |
