@@ -402,6 +402,24 @@ class TestSegmentSilence(unittest.TestCase):
         result = self.segment_silence(df, with_borders=True)
         self.assertEqual(len(result), 0)
 
+    def test_segment_silence_until_the_end_of_the_file(self):
+        """With borders, the silence after the last speech is included."""
+        df = self._make_seg_df(
+            [("f.wav", 1.0, 5.0), ("f.wav", 2.0, 3.0), ("g.wav", 0.0, 2.0)]
+        )
+        # the difference for g.wav is only a rounding error
+        durations = {"f.wav": 8.0, "g.wav": 2.0004}
+        result = self.segment_silence(df, with_borders=True, file_durations=durations)
+        self.assertEqual(
+            list(result.index),
+            [
+                ("f.wav", timedelta(0), timedelta(seconds=1)),
+                ("f.wav", timedelta(seconds=5), timedelta(seconds=8)),
+            ],
+        )
+        result = self.segment_silence(df, with_borders=False, file_durations=durations)
+        self.assertEqual(len(result), 0)
+
     def test_segment_silence_empty(self):
         """An empty input DataFrame returns an empty DataFrame."""
         df = self._make_seg_df([])

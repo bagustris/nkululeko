@@ -293,7 +293,7 @@ Audio segmentation settings for splitting recordings into smaller chunks (e.g., 
   * audio_dir = segments
 * **sampling_rate**: resample exported audio segments to this rate in Hz; omit to preserve the original sample rate
   * sampling_rate = 16000
-* **include_silence_borders**: for the result file that represent the gaps between speech: include the borders?
+* **include_silence_borders**: for the result file that represent the gaps between speech: include the borders, i.e. the silence before the first and after the last speech segment of each file? Files without any speech are not listed.
   * include_silence_borders = False
 
 ### FEATS

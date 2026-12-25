@@ -285,7 +285,7 @@ This is a contributor-facing cross-check, not user documentation - see [ini_file
 | 'SEGMENT' | 'max_length' | `'False'` | nkululeko/segmenting/seg_pyannote.py:93, nkululeko/segmenting/seg_silero.py:98 |
 | 'SEGMENT' | 'method' | `'silero'` | nkululeko/segment.py:241 |
 | 'SEGMENT' | 'min_length' | `2` | nkululeko/segmenting/seg_pyannote.py:96, nkululeko/segmenting/seg_silero.py:102 |
-| 'SEGMENT' | 'output_audio' | `'False'` | nkululeko/segment.py:322 |
+| 'SEGMENT' | 'output_audio' | `'False'` | nkululeko/segment.py:328 |
 | 'SEGMENT' | 'result' | `'segmented'` | nkululeko/segment.py:239 |
 | 'SEGMENT' | 'sampling_rate' | `None` | nkululeko/segment.py:69 |
 | <section> | 'no_reuse' | `False` | nkululeko/utils/dataframe.py:351 |

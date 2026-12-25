@@ -283,7 +283,13 @@ def main():
             # segment also the gaps between segments to get a full coverage of the original audio
             with_borders = util.config_val("SEGMENT", "include_silence_borders", "False")
             with_borders = str(with_borders).lower() in ("true", "1", "yes")
-            df_silence = segment_silence(df_seg, with_borders=with_borders)
+            file_durations = None
+            if with_borders:
+                files = df_seg.index.get_level_values("file").unique()
+                file_durations = {file: audiofile.duration(file) for file in files}
+            df_silence = segment_silence(
+                df_seg, with_borders=with_borders, file_durations=file_durations
+            )
 
             # plot results
             if "duration" not in df.columns:
