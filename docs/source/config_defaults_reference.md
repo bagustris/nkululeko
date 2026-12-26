@@ -27,7 +27,7 @@ This is a contributor-facing cross-check, not user documentation - see [ini_file
 * `'MODEL'.'adm.branches'`: `'time,spectral,phase,lfcc,cqcc'` (nkululeko/models/model_adm.py:143), `'time,spectral,phase,lfcc,cqcc'` (nkululeko/models/model_adm.py:585), `'time,spectral,phase'` (nkululeko/utils/naming.py:223)
 * `'MODEL'.'batch_size'`: `32` (nkululeko/models/model_adm.py:198), `8` (nkululeko/models/model_cnn.py:71), `8` (nkululeko/models/model_mlp.py:75), `8` (nkululeko/models/model_mlp_regression.py:85)
 * `'MODEL'.'class_weight'`: `False` (nkululeko/models/model.py:377), `False` (nkululeko/models/model.py:436), `False` (nkululeko/models/model.py:530), `False` (nkululeko/models/model.py:553), `False` (nkululeko/models/model.py:569), `False` (nkululeko/models/model_aasist.py:207), `'auto'` (nkululeko/models/model_adm.py:96), `False` (nkululeko/models/model_xgb.py:137)
-* `'MODEL'.'device'`: `'cpu'` (nkululeko/augmenting/augmenter_silero.py:37), `'cpu'` (nkululeko/autopredict/ap_sid.py:31), `device` (nkululeko/autopredict/ap_text.py:28), `cuda` (nkululeko/feat_extract/feats_agender.py:38), `cuda` (nkululeko/feat_extract/feats_agender_agender.py:36), `cuda` (nkululeko/feat_extract/feats_ast.py:19), `cuda` (nkululeko/feat_extract/feats_auddim.py:34), `cuda` (nkululeko/feat_extract/feats_audmodel.py:136), `cuda` (nkululeko/feat_extract/feats_audwav2vec2.py:38), `cuda` (nkululeko/feat_extract/feats_bert.py:22), `'cpu'` (nkululeko/feat_extract/feats_clap.py:17), `cuda` (nkululeko/feat_extract/feats_emotion2vec.py:32), `cuda` (nkululeko/feat_extract/feats_emotion2vec_emotion.py:63), `cuda` (nkululeko/feat_extract/feats_hubert.py:31), `cuda` (nkululeko/feat_extract/feats_lfcc.py:95), `'cpu'` (nkululeko/feat_extract/feats_mos.py:40), `cuda` (nkululeko/feat_extract/feats_spkrec.py:29), `cuda` (nkululeko/feat_extract/feats_sptk.py:38), `cuda` (nkululeko/feat_extract/feats_squim.py:36), `cuda` (nkululeko/feat_extract/feats_textclassifier.py:23), `cuda` (nkululeko/feat_extract/feats_wav2vec2.py:34), `cuda` (nkululeko/feat_extract/feats_wavlm.py:31), `cuda` (nkululeko/feat_extract/feats_whisper.py:19), `False` (nkululeko/models/aasist_config.py:48), `cuda` (nkululeko/models/model_adm.py:65), `cuda` (nkululeko/models/model_adm.py:549), `'cpu'` (nkululeko/models/model_cnn.py:49), `cuda` (nkululeko/models/model_cnn.py:265), `cuda` (nkululeko/models/model_cnn.py:279), `cuda` (nkululeko/models/model_mlp.py:47), `cuda` (nkululeko/models/model_mlp.py:276), `cuda` (nkululeko/models/model_mlp.py:298), `cuda` (nkululeko/models/model_mlp_regression.py:58), `'cpu'` (nkululeko/models/model_mlp_regression.py:274), `'cpu'` (nkululeko/models/model_mlp_regression.py:294), `False` (nkululeko/models/rnn_config.py:50), `'cpu'` (nkululeko/segmenting/seg_pyannote.py:40)
+* `'MODEL'.'device'`: `'cpu'` (nkululeko/augmenting/augmenter_silero.py:37), `'cpu'` (nkululeko/autopredict/ap_sid.py:35), `device` (nkululeko/autopredict/ap_text.py:28), `cuda` (nkululeko/feat_extract/feats_agender.py:38), `cuda` (nkululeko/feat_extract/feats_agender_agender.py:36), `cuda` (nkululeko/feat_extract/feats_ast.py:19), `cuda` (nkululeko/feat_extract/feats_auddim.py:34), `cuda` (nkululeko/feat_extract/feats_audmodel.py:136), `cuda` (nkululeko/feat_extract/feats_audwav2vec2.py:38), `cuda` (nkululeko/feat_extract/feats_bert.py:22), `'cpu'` (nkululeko/feat_extract/feats_clap.py:17), `cuda` (nkululeko/feat_extract/feats_emotion2vec.py:32), `cuda` (nkululeko/feat_extract/feats_emotion2vec_emotion.py:63), `cuda` (nkululeko/feat_extract/feats_hubert.py:31), `cuda` (nkululeko/feat_extract/feats_lfcc.py:95), `'cpu'` (nkululeko/feat_extract/feats_mos.py:40), `cuda` (nkululeko/feat_extract/feats_spkrec.py:29), `cuda` (nkululeko/feat_extract/feats_sptk.py:38), `cuda` (nkululeko/feat_extract/feats_squim.py:36), `cuda` (nkululeko/feat_extract/feats_textclassifier.py:23), `cuda` (nkululeko/feat_extract/feats_wav2vec2.py:34), `cuda` (nkululeko/feat_extract/feats_wavlm.py:31), `cuda` (nkululeko/feat_extract/feats_whisper.py:19), `False` (nkululeko/models/aasist_config.py:48), `cuda` (nkululeko/models/model_adm.py:65), `cuda` (nkululeko/models/model_adm.py:549), `'cpu'` (nkululeko/models/model_cnn.py:49), `cuda` (nkululeko/models/model_cnn.py:265), `cuda` (nkululeko/models/model_cnn.py:279), `cuda` (nkululeko/models/model_mlp.py:47), `cuda` (nkululeko/models/model_mlp.py:276), `cuda` (nkululeko/models/model_mlp.py:298), `cuda` (nkululeko/models/model_mlp_regression.py:58), `'cpu'` (nkululeko/models/model_mlp_regression.py:274), `'cpu'` (nkululeko/models/model_mlp_regression.py:294), `False` (nkululeko/models/rnn_config.py:50), `'cpu'` (nkululeko/segmenting/seg_pyannote.py:41)
 * `'MODEL'.'learning_rate'`: `0.3` (nkululeko/models/model_xgb.py:32), `str(default_lr)` (nkululeko/optimizers/optimizer_factory.py:39)
 * `'MODEL'.'loss'`: `'cross'` (nkululeko/models/model.py:289), `'cross'` (nkululeko/models/model_aasist.py:200), `'bce'` (nkululeko/models/model_adm.py:68), `'mse'` (nkululeko/models/model_lstm_regression.py:33), `'mse'` (nkululeko/models/model_mlp_regression.py:35)
 * `'MODEL'.'measure'`: `'mse'` (nkululeko/models/model_lstm_regression.py:53), `'mse'` (nkululeko/models/model_mlp_regression.py:253), `'uar'` (nkululeko/reporting/reporter.py:84), `'mse'` (nkululeko/reporting/reporter.py:95), `'mse'` (nkululeko/reporting/reporter.py:853), `'uar'` (nkululeko/reporting/run_plotter.py:79), `'uar'` (nkululeko/runmanager.py:204), `'uar'` (nkululeko/utils/util.py:719), `'mse'` (nkululeko/utils/util.py:726)
@@ -48,10 +48,10 @@ This is a contributor-facing cross-check, not user documentation - see [ini_file
 | 'AUGMENT' | 'augmentations' | `defaults` | nkululeko/augmenting/augmenter_audiomentations.py:79 |
 | 'AUGMENT' | 'bypass_prob' | `0.3` | nkululeko/augmenting/augmenter_auglib.py:39 |
 | 'AUGMENT' | 'crop_dur' | `1.0` | nkululeko/augmenting/augmenter_auglib.py:130 |
-| 'AUGMENT' | 'p_reverse' | `'0.3'` | nkululeko/augmenting/randomsplicer.py:44 |
+| 'AUGMENT' | 'p_reverse' | `'0.3'` | nkululeko/augmenting/randomsplicer.py:45 |
 | 'AUGMENT' | 'result' | `'augmented.csv'` | nkululeko/augment.py:41 |
 | 'AUGMENT' | 'silero_model' | `'small_slow'` | nkululeko/augmenting/augmenter_silero.py:36 |
-| 'AUGMENT' | 'top_db' | `'12'` | nkululeko/augmenting/randomsplicer.py:45 |
+| 'AUGMENT' | 'top_db' | `'12'` | nkululeko/augmenting/randomsplicer.py:46 |
 | 'AUGMENT' | 'transformations' | `'["room", "music", "noise", "babble", "crop", "cough"]'` | nkululeko/augmenting/augmenter_auglib.py:31 |
 | 'AUGMENT' | <key> | `str(field.default)` | nkululeko/augmenting/rawboost.py:119 |
 | 'DATA' | 'balance' | `False` | nkululeko/data/dataset.py:615 |
@@ -208,7 +208,7 @@ This is a contributor-facing cross-check, not user documentation - see [ini_file
 | 'MODEL' | 'dann_lambda' | `'1.0'` | nkululeko/utils/naming.py:253 |
 | 'MODEL' | 'dann_reverse' | `True` | nkululeko/models/domain_adversarial.py:113, nkululeko/utils/naming.py:370 |
 | 'MODEL' | 'dann_weight' | `'1.0'` | nkululeko/utils/naming.py:259 |
-| 'MODEL' | 'device' | `'cpu'` / `False` / `cuda` / `device` | nkululeko/augmenting/augmenter_silero.py:37, nkululeko/autopredict/ap_sid.py:31, nkululeko/autopredict/ap_text.py:28, +34 more |
+| 'MODEL' | 'device' | `'cpu'` / `False` / `cuda` / `device` | nkululeko/augmenting/augmenter_silero.py:37, nkululeko/autopredict/ap_sid.py:35, nkululeko/autopredict/ap_text.py:28, +34 more |
 | 'MODEL' | 'domain_balanced_column' | `'source_db'` | nkululeko/utils/naming.py:292 |
 | 'MODEL' | 'domain_balanced_sampling' | `False` | nkululeko/modelrunner.py:405, nkululeko/modelrunner.py:426, nkululeko/models/model.py:81, +1 more |
 | 'MODEL' | 'drop' | `'False'` | nkululeko/models/mlp_layers.py:26, nkululeko/models/rnn_config.py:63 |
@@ -217,7 +217,7 @@ This is a contributor-facing cross-check, not user documentation - see [ini_file
 | 'MODEL' | 'feature_noise' | `'0.0'` | nkululeko/models/model_adm.py:206 |
 | 'MODEL' | 'focal.alpha' | `0.25` | nkululeko/models/model_adm.py:81 |
 | 'MODEL' | 'focal.gamma' | `2.0` | nkululeko/models/model_adm.py:83 |
-| 'MODEL' | 'hf_token' | `None` | nkululeko/autopredict/ap_sid.py:22, nkululeko/segmenting/seg_pyannote.py:31 |
+| 'MODEL' | 'hf_token' | `None` | nkululeko/autopredict/ap_sid.py:27, nkululeko/segmenting/seg_pyannote.py:33 |
 | 'MODEL' | 'k_fold_cross' | `False` | nkululeko/experiment.py:72, nkululeko/models/model.py:234 |
 | 'MODEL' | 'kernel' | `'rbf'` | nkululeko/models/model_svm.py:17, nkululeko/models/model_svr.py:18 |
 | 'MODEL' | 'label_smoothing' | `'False'` | nkululeko/models/model.py:244 |
@@ -282,9 +282,9 @@ This is a contributor-facing cross-check, not user documentation - see [ini_file
 | 'SEGMENT' | 'audio_dir' | `'segments'` | nkululeko/segment.py:65 |
 | 'SEGMENT' | 'audio_format' | `'wav'` | nkululeko/segment.py:68 |
 | 'SEGMENT' | 'include_silence_borders' | `'False'` | nkululeko/segment.py:284 |
-| 'SEGMENT' | 'max_length' | `'False'` | nkululeko/segmenting/seg_pyannote.py:80, nkululeko/segmenting/seg_silero.py:88 |
+| 'SEGMENT' | 'max_length' | `'False'` | nkululeko/segmenting/seg_pyannote.py:77, nkululeko/segmenting/seg_silero.py:65 |
 | 'SEGMENT' | 'method' | `'silero'` | nkululeko/segment.py:241 |
-| 'SEGMENT' | 'min_length' | `2` | nkululeko/segmenting/seg_pyannote.py:83, nkululeko/segmenting/seg_silero.py:92 |
+| 'SEGMENT' | 'min_length' | `2` | nkululeko/segmenting/seg_pyannote.py:80, nkululeko/segmenting/seg_silero.py:69 |
 | 'SEGMENT' | 'output_audio' | `'False'` | nkululeko/segment.py:328 |
 | 'SEGMENT' | 'result' | `'segmented'` | nkululeko/segment.py:239 |
 | 'SEGMENT' | 'sampling_rate' | `None` | nkululeko/segment.py:69 |

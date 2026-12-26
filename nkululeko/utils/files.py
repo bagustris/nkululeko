@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import contextlib
 import glob
+import hashlib
 import os
 import tempfile
 from pathlib import Path
@@ -30,7 +31,23 @@ __all__ = [
     "safe_path",
     "mirror_relpath",
     "temporary_config",
+    "sample_cache_name",
 ]
+
+
+def sample_cache_name(file, *keys):
+    """Return a file name without extension to cache a result for an audio file.
+
+    Files with the same name in different folders get different names.
+
+    Args:
+        file: path of the audio file.
+        keys: everything else that the result depends on, for example the start
+            and the end of the segment.
+    """
+    key = "\n".join(str(k) for k in (file, *keys))
+    digest = hashlib.md5(key.encode("utf-8")).hexdigest()
+    return f"{os.path.splitext(os.path.basename(str(file)))[0]}_{digest}"
 
 
 @contextlib.contextmanager

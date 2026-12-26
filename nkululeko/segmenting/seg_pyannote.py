@@ -15,7 +15,9 @@ import audeer
 import audformat
 from audformat import segmented_index
 
-from nkululeko.segmenting.split import split_segment
+from nkululeko.segmenting.split import speech_in_sample
+from nkululeko.utils.files import sample_cache_name
+from nkululeko.utils.pyannote_compat import load_pipeline, speaker_turns
 from nkululeko.utils.util import Util
 
 
@@ -33,9 +35,8 @@ class Pyannote_segmenter:
             self.util.error(
                 "speaker id prediction needs huggingface token: [MODEL][hf_token]"
             )
-        self.pipeline = Pipeline.from_pretrained(
-            "pyannote/speaker-diarization-3.1",
-            token=hf_token,
+        self.pipeline = load_pipeline(
+            Pipeline, "pyannote/speaker-diarization-3.1", hf_token
         )
         device = self.util.config_val("MODEL", "device", "cpu")
         if device == "cpu":
@@ -44,26 +45,25 @@ class Pyannote_segmenter:
             )
         self.pipeline.to(torch.device(device))
 
-    def get_segmentation_simple(self, file):
-        annotation = self.pipeline(file[0])
+    def get_speaker_turns(self, file):
+        """Return the start, end and speaker of all turns in a file, from the cache if possible."""
+        segment_cache = audeer.mkdir(
+            audeer.path(self.util.get_path("cache"), "segments_paynnote")
+        )
+        cache_path = audeer.path(segment_cache, sample_cache_name(file) + ".csv")
+        if os.path.isfile(cache_path):
+            turns = pd.read_csv(cache_path, dtype={"speaker": str})
+        else:
+            turns = pd.DataFrame(
+                speaker_turns(self.pipeline(file)), columns=["start", "end", "speaker"]
+            )
+            turns.to_csv(cache_path, index=False)
+        return list(turns.itertuples(index=False, name=None))
 
-        speakers, starts, ends, files = [], [], [], []
-        # print the result
-        for turn, _, speaker in annotation.itertracks(yield_label=True):
-            start = turn.start
-            end = turn.end
-            speakers.append(speaker)
-            starts.append(start)
-            files.append(file[0])
-            ends.append(end)
-        seg_index = segmented_index(files, starts, ends)
-        return seg_index, speakers
-
-    def get_segmentation(self, file, min_length, max_length):
-        annotation = self.pipeline(file[0])
+    def get_segmentation(self, file, min_length=0, max_length=None):
         files, starts, ends, speakers = [], [], [], []
-        for turn, speaker in annotation.speaker_diarization:
-            for part in split_segment(turn.start, turn.end, min_length, max_length):
+        for start, end, speaker in self.get_speaker_turns(file[0]):
+            for part in speech_in_sample(start, end, file, min_length, max_length):
                 files.append(file[0])
                 starts.append(part[0])
                 ends.append(part[1])
@@ -72,43 +72,21 @@ class Pyannote_segmenter:
         return seg_index, speakers
 
     def segment_dataframe(self, df):
-        segment_cache = audeer.mkdir(
-            audeer.path(self.util.get_path("cache"), "segments_paynnote")
-        )
-
         dfs = []
+        min_length = 2.0
         max_length = ast.literal_eval(self.util.config_val("SEGMENT", "max_length", "False"))
         if max_length:
             if self.no_testing:
                 min_length = float(self.util.config_val("SEGMENT", "min_length", 2))
-            else:
-                min_length = 2.0
             self.util.debug(f"segmenting with max length: {max_length + min_length}")
         for file, values in tqdm(df.iterrows()):
-            cache_name = audeer.basename_wo_ext(file[0])
-            if max_length:
-                # the result depends on the lengths
-                cache_name += f"_max{float(max_length)}_min{min_length}"
-            cache_path = audeer.path(segment_cache, cache_name + ".csv")
-            if os.path.isfile(cache_path):
-                df = audformat.utils.read_csv(cache_path)
-            else:
-                if max_length:
-                    index, speakers = self.get_segmentation(
-                        file, min_length, max_length
-                    )
-                else:
-                    index, speakers = self.get_segmentation_simple(file)
-                df = pd.DataFrame(
-                    values.to_dict(),
-                    index,
-                )
-                df["speaker"] = speakers
-                df.to_csv(cache_path)
+            index, speakers = self.get_segmentation(file, min_length, max_length)
+            df_file = pd.DataFrame(values.to_dict(), index)
+            df_file["speaker"] = speakers
             # necessary to avoid type issues when concatenating dataframes at the end
-            for column in df.columns:
-                df[column] = df[column].astype("object")
-            dfs.append(df)
+            for column in df_file.columns:
+                df_file[column] = df_file[column].astype("object")
+            dfs.append(df_file)
         return audformat.utils.concat(dfs)
 
 
